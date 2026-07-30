@@ -77,7 +77,7 @@ void update_table(std::vector<std::vector<Cell>> &table, const char row,
                   const int column, const char action) {
   if (action == 'd' && !table[row - 'a'][column].mine)
     reveal_square(table, column, row - 'a');
-  else if (action == 'd' & table[row - 'a'][column].mine)
+  else if (action == 'd' && table[row - 'a'][column].mine)
     display_graph(table, true);
   else
     table[row - 'a'][column].flagged = true;
@@ -99,7 +99,7 @@ int main() {
   display_graph(game_graph);
   std::this_thread::sleep_for(std::chrono::milliseconds(1000));
   std::cin >> input;
-  while (input != 'q') {
+  while (input != "q") {
     update_table(game_graph, input[0], input[1] - '0', input[2]);
     display_graph(game_graph);
     std::cout

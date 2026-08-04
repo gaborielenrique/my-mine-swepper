@@ -1,6 +1,4 @@
-import random
-import time
-import sys
+import random, time, sys, os
 from dataclasses import dataclass
 
 GRID_SIZE: int = 10
@@ -19,12 +17,16 @@ class Cell:
         elif not self.revealed:
             return "M" if game_over and self.mine else "#"
         return (
-            " " if self.nearby_mines == 0 and self.revealed else "0" + self.nearby_mines
+            " "
+            if self.nearby_mines == 0 and self.revealed
+            else int("0") + self.nearby_mines
         )
 
 
 def display_graph(table: list[list[Cell]], game_over: bool = False) -> None:
-    pass
+    os.system("clear")
+
+    return
 
 
 def count_nearby_mines(table: list[list[Cell]], x: int, y: int) -> int:
@@ -67,9 +69,9 @@ def reveal_square(table: list[list[Cell]], column: int, row: int) -> None:
 
 
 def update_table(table: list[list[Cell]], row: str, column: int, action: str) -> None:
-    if action == "d" and not table[row - "a"][column].mine:
-        reveal_square(table, column, row - "a")
-    elif action == "d" and table[row - "a"][column].mine:
+    if action == "d" and not table[int(row) - int("a")][column].mine:
+        reveal_square(table, column, int(row) - int("a"))
+    elif action == "d" and table[int(row) - int("a")][column].mine:
         display_graph(table, game_over=True)
     else:
-        table[row - "a"][column].flagged = True
+        table[int(row) - int("a")][column].flagged = True
